@@ -3,6 +3,8 @@
 A AI chatbot that gates access behind on-chain USDC payments on the **Arc Network**. Users connect their wallet, pay **5 USDC** on **Arc Network** through a verified smart contract, and unlock **5 questions per 24 hours** powered by Google's Gemini API.
 
 website link : https://arcbuildproject.online
+
+
 <img width="1280" height="748" alt="photo_2026-05-21_11-03-46" src="https://github.com/user-attachments/assets/6dc4f96b-844c-41c4-9a52-a0162e88f84e" />
 
 ![Node](https://img.shields.io/badge/node-%3E%3D20-green.svg)
