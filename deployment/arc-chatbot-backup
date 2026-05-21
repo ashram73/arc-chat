@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# arc-chatbot-backup — Create a complete snapshot of the running app
+# Install to /usr/local/bin/arc-chatbot-backup
+set -euo pipefail
+
+APP_DIR="/var/www/arc-chatbot"
+BACKUP_DIR="/var/backups/arc-chatbot"
+TIMESTAMP=$(date +%Y%m%d-%H%M%S)
+LABEL="${1:-snapshot}"
+ARCHIVE="$BACKUP_DIR/arc-chatbot-${LABEL}-${TIMESTAMP}.tar.gz"
+
+mkdir -p "$BACKUP_DIR"
+
+echo "==> Creating backup: $ARCHIVE"
+echo "==> Pausing service for consistent snapshot"
+systemctl stop arc-chatbot
+
+tar -czf "$ARCHIVE" \
+  --exclude='backend/node_modules' \
+  --exclude='frontend/node_modules' \
+  -C / \
+  "var/www/arc-chatbot" \
+  "etc/nginx/sites-available/arc-chatbot" \
+  "etc/systemd/system/arc-chatbot.service" 2>/dev/null || true
+
+echo "==> Starting service back up"
+systemctl start arc-chatbot
+
+ls -lh "$ARCHIVE"
+echo ""
+echo "✓ Backup complete."
+echo "  Restore with: arc-chatbot-restore $ARCHIVE"

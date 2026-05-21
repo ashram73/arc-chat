@@ -1,0 +1,19 @@
+[Unit]
+Description=Arc Chatbot Backend
+After=network.target
+
+[Service]
+Type=simple
+User=arcbot
+Group=arcbot
+WorkingDirectory=/var/www/arc-chatbot/backend
+EnvironmentFile=/var/www/arc-chatbot/backend/.env
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+RestartSec=5
+StandardOutput=append:/var/log/arc-chatbot/backend.log
+StandardError=append:/var/log/arc-chatbot/backend-error.log
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
